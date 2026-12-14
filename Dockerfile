@@ -12,8 +12,10 @@ RUN make azuredisk
 FROM $BASE_IMAGE
 ARG TARGETARCH
 # Install xfsprogs for xfs filesystem support
-USER root
+# user root has UID 0
+USER 0
 RUN clean-apt install xfsprogs
-USER dog
+# user dog has UID 501
+USER 501
 COPY --from=builder /src/_output/${TARGETARCH}/azurediskplugin /bin/azurediskplugin
 ENTRYPOINT ["/bin/azurediskplugin"]
